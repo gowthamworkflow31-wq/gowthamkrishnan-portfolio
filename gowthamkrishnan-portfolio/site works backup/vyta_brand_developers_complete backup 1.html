@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYTA Brand Developers | Digital Media Partner</title>
+<meta name="description" content="VYTA Brand Developers — creative media, brand development, video production, photography, motion graphics and digital content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#56148F; --orange:#EC532D; --orange2:#F08A34;
+  --white:#fff; --ink:#17131d; --paper:#f7f5fa; --muted:#6d6875;
+  --line:#e5dfea; --max:1180px; --radius:22px;
+  --head:"Manrope",Arial,sans-serif; --body:"DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--white);line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:var(--max);margin:auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(3rem,7vw,6.2rem);font-weight:800}
+h2{font-size:clamp(2.1rem,4.6vw,4rem);font-weight:800}
+h3{font-size:1.35rem;font-weight:750}
+p{line-height:1.7}
+section{padding:100px 0}
+.eyebrow{color:var(--purple);font-size:.82rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.lead{max-width:64ch;color:var(--muted);font-size:1.1rem;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:100px;font-weight:700;border:1px solid transparent;transition:.25s}
+.btn-primary{background:var(--purple);color:white}
+.btn-primary:hover{background:#40106c;transform:translateY(-2px)}
+.btn-outline{border-color:rgba(255,255,255,.55);color:white}
+.btn-outline:hover{background:white;color:var(--purple)}
+.btn-light{border:1px solid var(--line);color:var(--purple)}
+.btn-light:hover{background:var(--paper)}
+.topbar{background:#171717;color:#e9e4f0;font-size:.9rem}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:6px;padding-bottom:6px}
+.topbar a{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.topbar a:hover{color:#fff}
+.ico-circle{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.ico-phone{background:rgba(240,96,47,.18);color:var(--orange)}
+.top-phone{gap:12px}
+.top-links{display:flex;align-items:center;gap:30px}
+
+/* ---------- trigger links ---------- */
+.has-menu{position:relative}
+.top-links .trigger{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:16px 0;                       /* taller hover area so the menu doesn't close in gaps */
+  cursor:pointer;
+}
+.top-links .trigger svg{
+  fill:none;stroke:var(--orange);stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke .2s;
+}
+.top-links .has-menu:hover .trigger svg{stroke:#ff8a5c}
+
+/* ---------- dropdown ---------- */
+.menu{
+  position:absolute;
+  top:100%;left:50%;
+  width:360px;
+  padding-top:12px;                     /* invisible bridge: keeps hover alive between link and card */
+  transform:translate(-50%,8px);
+  opacity:0;visibility:hidden;
+  transition:opacity .22s ease, transform .22s ease, visibility .22s;
+  z-index:999;
+}
+.has-menu:hover .menu,
+.has-menu:focus-within .menu,
+.has-menu.open .menu{
+  opacity:1;visibility:visible;
+  transform:translate(-50%,0);
+}
+
+.menu-card{
+  position:relative;
+  background:#fff;
+  border-radius:16px;
+  padding:6px 22px;
+  box-shadow:0 22px 50px rgba(10,0,30,.38), 0 2px 8px rgba(10,0,30,.12);
+}
+/* arrow notch pointing at the link */
+.menu-card::before{
+  content:"";
+  position:absolute;
+  top:-7px;left:50%;
+  width:14px;height:14px;
+  background:#fff;
+  border-radius:3px 0 0 0;
+  transform:translateX(-50%) rotate(45deg);
+}
+
+/* ---------- items ---------- */
+.top-links .menu-item{
+  display:grid;
+  grid-template-columns:48px 1fr 20px;
+  align-items:center;
+  gap:16px;
+  padding:16px 0;
+  color:#111;
+  text-decoration:none;
+  border-top:1px solid #ececf2;
+}
+.top-links .menu-item:first-child{border-top:0}
+
+.menu-item strong{
+  display:block;
+  font-size:1rem;font-weight:700;line-height:1.25;
+  color:#111;
+}
+.menu-item small{
+  display:block;margin-top:3px;
+  font-size:.86rem;font-weight:400;line-height:1.35;
+  color:#555;
+}
+
+.top-links .menu-item svg{
+  fill:none;stroke-linecap:round;stroke-linejoin:round;
+}
+.menu-item .mi{
+  width:40px;height:40px;
+  stroke:var(--purple, #4a1c7c);stroke-width:1.4;
+}
+.menu-item .chev{
+  width:18px;height:18px;
+  stroke:#222;stroke-width:2;
+  transition:transform .2s ease;
+}
+.menu-item:hover strong{color:var(--purple, #4a1c7c)}
+.menu-item:hover .chev{transform:translateX(4px)}
+
+/* tidy hover/focus states */
+.menu-item:focus-visible,
+.trigger:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+@media (prefers-reduced-motion:reduce){
+  .menu,.menu-item .chev{transition:none}
+}
+.top-social{display:flex;gap:8px}
+.top-social a{width:32px;height:32px;border-radius:50%;background:#262626;justify-content:center;color:rgba(240,96,47,1);transition:color .2s,background .2s}
+.top-social a:hover{background:#262626;color:#fff}
+@media(max-width:900px){.top-links{display:none}}
+@media(max-width:420px){.top-social a:nth-child(n+4){display:none}}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-wrap{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:800;letter-spacing:-.05em;font-size:1.55rem;color:var(--purple)}
+.brand small{display:block;font-family:var(--body);font-size:.65rem;letter-spacing:.16em;color:var(--ink);font-weight:700}
+.brand-mark{width:42px;height:42px;border:2px solid var(--purple);border-radius:50%;display:grid;place-items:center;color:var(--purple);font-size:1rem}
+.brand img{height:84px;width:auto;max-width:100%}
+.brand-footer img{height:76px}
+@media(max-width:760px){.brand img{height:62px}}
+nav.menu{display:flex;align-items:center;gap:27px;font-size:.95rem;font-weight:600}
+nav.menu a:not(.btn):hover{color:var(--orange)}
+.burger{display:none;background:none;border:0;font-size:1.8rem;color:var(--purple);cursor:pointer}
+.hero{background:var(--purple);color:white;padding:95px 0 0;overflow:hidden}
+.hero { cursor: none; }
+.hero a, .hero .btn { cursor: pointer; }
+.wing-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 140px;                  /* change to resize */
+  aspect-ratio: 500 / 267;
+  margin: -66px 0 0 -70px;       /* left = half the width, top = about 47% of the width */
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-200px, -200px, 0);
+  transition: opacity .25s ease;
+}
+.wing-cursor.show { opacity: 1; }
+.wing-cursor img { width: 100%; height: 100%; display: block; }
+
+@media (hover: none) {
+  .wing-cursor { display: none; }
+}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+.hero .eyebrow{color:#ffd4c6}
+.hero p{max-width:56ch;color:#eee2f7;font-size:1.15rem;margin:25px 0 32px}
+.hero h1 span{color:#ffb184}
+.hero { position: relative; overflow: hidden; }
+/* wave: glowing dot, 40% brightness */
+.wave {
+  --lift: 14px;
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: calc(-4px - var(--lift)) 0 0 -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.4) 0%, rgba(255,106,0,.4) 45%, rgba(255,106,0,0) 100%);
+  box-shadow:
+    0 0 6px 2px rgba(255,106,0,.36),   /* .9 x 0.4 */
+    0 0 14px 6px rgba(255,106,0,.18);  /* .45 x 0.4 */
+  transform: scale(.4);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+  animation: dot-pulse .7s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+.wave.second {
+  animation-delay: .1s;
+  width: 6px;
+  height: 6px;
+  margin: calc(-3px - var(--lift)) 0 0 -3px;
+  box-shadow:
+    0 0 5px 2px rgba(255,106,0,.28),   /* .7 x 0.4 */
+    0 0 10px 4px rgba(255,106,0,.14);  /* .35 x 0.4 */
+}
+
+.wave::before { content: none; }
+
+@keyframes dot-pulse {
+  0%   { transform: scale(.4);  opacity: 0; }
+  20%  { transform: scale(1);   opacity: 1; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave { display: none; }
+}
+.hero-art{min-height:440px;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-art .orbit{width:min(390px,90%);aspect-ratio:1;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-art .orbit:before,.hero-art .orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.17);border-radius:50%}
+.hero-art .orbit:before{inset:24px}.hero-art .orbit:after{inset:55px}
+.hero-art .core{width:190px;height:190px;border-radius:50%;background:white;color:var(--purple);display:grid;place-items:center;text-align:center;font-family:var(--head);font-weight:800;font-size:1.4rem;z-index:1;box-shadow:0 20px 70px rgba(0,0,0,.22)}
+.hero-art .orbit-label{position:absolute;background:var(--orange);color:white;border-radius:100px;padding:10px 17px;font-weight:700;z-index:2}
+.hero-art .l1{top:8%;left:4%}.hero-art .l2{right:-2%;top:30%;background:var(--orange2)}.hero-art .l3{bottom:10%;left:0}.hero-art .l4{bottom:3%;right:8%;background:white;color:var(--purple)}
+.hero-bottom{
+  margin-top:0;
+  background:rgb(255,255,255);
+  color:var(--purple);
+  padding:8px 0;          /* adds white space above and below the letters */
+  overflow:hidden;
+  line-height:1;
+  font-size:.35rem;
+}
+
+.hero-bottom .wrap{
+  max-width:none;
+  margin:0;
+  padding:0;
+  display:flex;           /* removes baseline/descender gap */
+  align-items:center;
+}
+
+.hero-bottom .ticker{
+  display:flex;           /* make sure the track itself has no line-box gap */
+  align-items:center;
+  line-height:1;
+}
+
+.hero-bottom .ticker span{
+  display:inline-flex;
+  align-items:center;
+  padding-right:56px;
+  font-family:"Nunito","Varela Round",system-ui,sans-serif;
+  font-weight:800;
+  letter-spacing:.12em;
+  font-size:.75em;
+  line-height:1;          /* tight text box */
+}
+
+.hero-bottom .ticker span::before{
+  content:"";
+  flex:none;
+  width:.9em;
+  height:.9em;
+  margin-right:6px;
+  background:var(--purple);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 23.2'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9z' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 23.2'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9z' fill='black' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.hero-bottom .ticker span::after{
+  content:none;
+}
+
+.hero-bottom:hover .ticker{
+  animation-play-state:paused;
+}
+@keyframes hero-slide{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){.hero-bottom .ticker{animation:none}}
+.hero-line{border:0;height:1px;background:#56148F;margin:0;width:100%}
+.ticker{display:flex;gap:40px;white-space:nowrap;animation:marquee 28s linear infinite;font-family:var(--head);font-weight:800;font-size:1.05rem}
+.ticker span:after{content:"✦";margin-left:40px;color:var(--orange)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-panel{background:var(--paper);border-radius:var(--radius);padding:48px;position:relative;overflow:hidden;min-height:390px}
+.about-panel:before{content:"VYTA";position:absolute;font-family:var(--head);font-weight:800;font-size:8rem;color:rgba(86,20,143,.06);right:-12px;bottom:-40px}
+.about-panel .quote{font-family:var(--head);font-size:2rem;font-weight:800;color:var(--purple);max-width:15ch;position:relative}
+.about-panel .accent{width:70px;height:8px;background:var(--orange);border-radius:20px;margin:30px 0}
+.tick-list{display:grid;gap:13px;margin:28px 0}
+.tick-list li{list-style:none;padding-left:30px;position:relative;font-weight:600}
+.tick-list li:before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:900}
+.services{background:var(--paper)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;flex-wrap:wrap}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.service{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.25s;min-height:245px}
+.service:hover{border-color:var(--purple);transform:translateY(-5px);box-shadow:0 14px 35px rgba(86,20,143,.08)}
+.service .num{font-family:var(--head);font-size:.8rem;color:var(--orange);font-weight:800;letter-spacing:.1em}
+.service h3{margin:18px 0 12px;color:var(--purple)}
+.service p{color:var(--muted);font-size:.96rem}
+.service .arrow{display:inline-block;margin-top:20px;color:var(--purple);font-weight:800}
+.service-feature{background:var(--purple);color:white}
+.service-feature h3{color:white}.service-feature p{color:#eadcf5}.service-feature .arrow{color:#ffb184}
+.capabilities{background:white}
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:48px}
+.cap-list{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.cap-item{padding:17px;border:1px solid var(--line);border-radius:14px;font-weight:700}
+.cap-item:before{content:"✦";color:var(--orange);margin-right:10px}
+.cap-visual{background:var(--purple);color:white;padding:50px;border-radius:var(--radius);min-height:340px;display:flex;flex-direction:column;justify-content:center}
+.cap-visual h3{font-size:2.2rem;margin-bottom:20px}
+.cap-visual p{color:#e6d6f3}
+.process{background:var(--paper)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
+.process-card{border-top:3px solid var(--purple);padding:25px 20px 20px 0}
+.process-card .step{font-size:.82rem;font-weight:800;color:var(--orange);letter-spacing:.12em}
+.process-card h3{margin:13px 0}
+.process-card p{color:var(--muted);font-size:.95rem}
+.industries{background:white}
+.industry-list{display:flex;flex-wrap:wrap;gap:13px;margin-top:38px}
+.industry{border:1px solid var(--purple);border-radius:100px;padding:11px 20px;font-weight:700;color:var(--purple)}
+.work{background:var(--ink);color:white}
+.work .eyebrow{color:#ffb184}
+.work-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;margin-top:45px}
+.work-card{border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:35px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.work-card.featured{background:var(--purple)}
+.work-card h3{font-size:1.8rem}
+.work-card p{color:#d8d3de;max-width:52ch}
+.work-card .tag{font-size:.8rem;color:#ffb184;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.work-note{font-size:.9rem;color:#b9b3c3;margin-top:18px}
+.faq{background:var(--paper)}
+.faq-list{max-width:850px;margin:40px auto 0}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-family:var(--head);font-weight:800;font-size:1.1rem;cursor:pointer;display:flex;justify-content:space-between;gap:20px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--orange);font-size:1.4rem}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);margin-top:14px}
+.cta{background:var(--purple);color:white;border-radius:28px;padding:75px 30px;text-align:center;margin:0 0 90px}
+.cta h2{max-width:18ch;margin:auto}
+.cta p{max-width:58ch;margin:20px auto 30px;color:#e8d9f4}
+.cta .btn-outline{border-color:white}
+footer{background:#17131d;color:#d6d1dd;padding:70px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:white;margin-bottom:16px;font-family:var(--head)}
+footer ul{list-style:none}footer li{margin-bottom:9px}
+footer a:hover{color:white}
+.footer-brand{color:white;font-family:var(--head);font-weight:800;font-size:1.7rem}
+.footer-brand span{color:#ffb184}
+.footer-about{max-width:40ch;margin-top:15px;color:#bdb6c9}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:45px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;font-size:.85rem}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#25d366;color:#073b1a;padding:14px 20px;border-radius:100px;font-weight:800;z-index:60;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:950px){
+ .hero-grid,.about-grid,.cap-grid,.work-grid{grid-template-columns:1fr}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .hero-art{min-height:380px}
+}
+@media(max-width:720px){
+ section{padding:70px 0}
+ .topbar .right{display:none}
+ .burger{display:block}
+ nav.menu{position:absolute;top:82px;left:0;right:0;background:white;display:none;flex-direction:column;align-items:flex-start;padding:25px;border-bottom:1px solid var(--line)}
+ nav.menu.open{display:flex}
+ .hero{padding-top:65px}
+ .hero-grid{gap:25px}
+ .hero-art{min-height:310px}
+ .hero-art .core{width:150px;height:150px;font-size:1.15rem}
+ .hero-art .orbit-label{font-size:.8rem;padding:8px 12px}
+ .service-grid,.process-grid,.footer-grid{grid-template-columns:1fr}
+ .cap-list{grid-template-columns:1fr}
+ .about-panel{padding:32px;min-height:300px}
+ .section-head{align-items:start}
+ .footer-bottom{flex-direction:column}
+ .cta{padding:55px 22px}
+ #wingCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;            /* above the .wave rings (z-index: 1) */
+  pointer-events: none;  /* so clicks pass through to the hero */
+  opacity: 0;
+  transition: opacity .25s ease;
+  will-change: transform;
+}
+#wingCursor.show { opacity: 1; }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker{animation:none}}
+.net{
+  position:relative;
+  width:min(100%,520px);
+  aspect-ratio:1;                 /* square box so % positions and SVG lines match exactly */
+  margin-inline:auto;
+}
+
+/* connecting lines */
+.net svg{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+.net line{
+  stroke:rgba(255,255,255,.38);
+  stroke-width:1;
+  stroke-linecap:round;
+  stroke-dasharray:4 6;
+  vector-effect:non-scaling-stroke;
+  animation:net-flow 1.8s linear infinite;
+}
+.net circle.dot{ fill:#f4a97a; opacity:.9; }
+@keyframes net-flow{ to{ stroke-dashoffset:-20; } }
+
+/* video circles */
+.node{
+  position:absolute;
+  left:calc(var(--x) * 1%);
+  top:calc(var(--y) * 1%);
+  width:calc(var(--d) * 1%);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);  /* centers the circle on its point */
+  border-radius:50%;
+  overflow:hidden;
+  background:linear-gradient(135deg,#6a3cb8,#2f0f58);   /* shows until video loads */
+  border:2px solid rgba(255,255,255,.22);
+  box-shadow:0 14px 34px rgba(15,0,40,.45), 0 0 0 6px rgba(255,255,255,.04);
+  scale:0;
+  animation:node-pop .7s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay:calc(var(--i) * .09s + .1s);
+  transition:scale .4s ease, border-color .3s ease, box-shadow .3s ease;
+  z-index:1;
+}
+.node.lg{ border-color:rgba(244,169,122,.7); }
+
+.node:hover{
+  scale:1.07;
+  z-index:2;
+  border-color:#f4a97a;
+  box-shadow:0 18px 44px rgba(15,0,40,.55), 0 0 0 8px rgba(244,169,122,.18);
+}
+@keyframes node-pop{ to{ scale:1; } }
+
+.node video{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+}
+/* soft inner vignette for a polished look */
+.node::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:50%;
+  box-shadow:inset 0 0 22px rgba(20,0,50,.45);
+  pointer-events:none;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .node{ animation:none; scale:1; }
+  .net line{ animation:none; }
+}
+</style>
+</head>
+<div class="wing-cursor" id="wingCursor" aria-hidden="true">
+  <img src="images/wings2-arrow.webp" alt="">
+</div>
+<body>
+  <div class="hero-bottom"><div class="wrap"><div class="ticker"><span>BRAND DEVELOPMENT</span><span>CREATIVE PRODUCTION</span><span>VISUAL STORYTELLING</span><span>DIGITAL CONTENT</span><span>BRAND DEVELOPMENT</span><span>CREATIVE PRODUCTION</span><span>VISUAL STORYTELLING</span><span>DIGITAL CONTENT</span></div></div></div>
+  <hr class="hero-line">
+<div class="topbar">
+  <div class="wrap">
+    <a class="top-phone" href="tel:+918344926750" aria-label="Call +91 8344926750">
+      <span class="ico-circle ico-phone">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <span>+91 8344926750</span>
+    </a>
+
+    <!-- icon sprite: define once, anywhere in <body> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- top bar icons -->
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
+    <!-- dropdown icons -->
+    <symbol id="i-phone-play" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.3 9 5.2"/><path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.2 4.2M14.9 14.9l4.2 4.2M14.9 9.1l4.2-4.2M4.9 19.1l4.2-4.2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<nav class="top-links" aria-label="Quick links">
+
+  <!-- 1. CAMPAIGNS -->
+  <div class="has-menu">
+    <a class="trigger" href="#" aria-haspopup="true" aria-expanded="false">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-megaphone"/></svg>Campaigns
+    </a>
+    <div class="menu"><div class="menu-card">
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-megaphone"/></svg><span><strong>Brand Campaigns</strong><small>Creative campaigns for businesses.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-phone-play"/></svg><span><strong>Digital Campaigns</strong><small>Social media and digital promotions.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>Seasonal Campaigns</strong><small>Festival, event and seasonal content.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-layers"/></svg><span><strong>Campaign Showcase</strong><small>Selected campaign previews.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    </div></div>
+  </div>
+
+  <!-- 2. OFFERS & DEALS -->
+  <div class="has-menu">
+    <a class="trigger" href="#" aria-haspopup="true" aria-expanded="false">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-percent"/></svg>Offers &amp; Deals
+    </a>
+    <div class="menu"><div class="menu-card">
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-tag"/></svg><span><strong>Current Offers</strong><small>Limited-time deals on our services.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-gift"/></svg><span><strong>Festival Deals</strong><small>Special seasonal discounts.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-package"/></svg><span><strong>Bundle Packages</strong><small>Save more with combined services.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-users"/></svg><span><strong>Referral Rewards</strong><small>Earn benefits for every referral.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    </div></div>
+  </div>
+
+  <!-- 3. COMPLIANCE -->
+  <div class="has-menu">
+    <a class="trigger" href="#" aria-haspopup="true" aria-expanded="false">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-shield"/></svg>Compliance
+    </a>
+    <div class="menu"><div class="menu-card">
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-lock"/></svg><span><strong>Privacy Policy</strong><small>How we handle your data.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-file"/></svg><span><strong>Terms &amp; Conditions</strong><small>Rules for using our services.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Content Guidelines</strong><small>Standards for published content.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Usage Rights</strong><small>Licensing and ownership details.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    </div></div>
+  </div>
+
+  <!-- 4. CUSTOMER SUPPORT -->
+  <div class="has-menu">
+    <a class="trigger" href="#" aria-haspopup="true" aria-expanded="false">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-headset"/></svg>Customer Support
+    </a>
+    <div class="menu"><div class="menu-card">
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>Contact Us</strong><small>Call or write to our team.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-chat"/></svg><span><strong>Live Chat</strong><small>Get quick answers right now.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-help"/></svg><span><strong>FAQs</strong><small>Answers to common questions.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <a class="menu-item" href="#"><svg class="mi" aria-hidden="true"><use href="#i-buoy"/></svg><span><strong>Raise a Ticket</strong><small>Track your support requests.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    </div></div>
+  </div>
+
+</nav>
+
+    <div class="top-social">
+      <a href="https://www.facebook.com/profile.php?id=61596934462821" aria-label="Facebook" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+</a>
+
+      <a href="https://www.instagram.com/vytabranddevelopers/?hl=en" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@VYTABRANDDEVELOPERS" aria-label="YouTube" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+      </a>
+      <a href="https://www.reddit.com/" aria-label="Reddit" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14" rx="8" ry="5.5"/><circle cx="4.5" cy="11.5" r="1.5"/><circle cx="19.5" cy="11.5" r="1.5"/><circle cx="9" cy="13.5" r=".8" fill="currentColor"/><circle cx="15" cy="13.5" r=".8" fill="currentColor"/><path d="M9 16.5c1.8 1.2 4.2 1.2 6 0"/><path d="M12 8.5l1-4.5 4 1"/><circle cx="18" cy="5" r="1.3"/></svg>
+</a>
+      
+      
+    </div>
+  </div>
+</div>
+<header>
+ <div class="wrap nav-wrap">
+  <a class="brand" href="#" aria-label="VYTA Brand Developers home">
+  <img src="images/logo.png" alt="VYTA Brand Developers - Digital Media Partner" width="156" height="52">
+</a>
+  <button class="burger" aria-label="Toggle menu" aria-expanded="false" onclick="const m=document.getElementById('menu');const o=m.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
+  <nav class="menu" id="menu"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#capabilities">Capabilities</a><a href="#work">Work</a><a href="#faq">FAQ</a><a class="btn btn-primary" href="#contact">Let's Talk</a></nav>
+ </div>
+</header>
+<main>
+  <section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div><span class="eyebrow">Digital Media Partner.</span>
+    <h1>Let's make your brand <span>impossible to ignore.</span></h1>
+    <p>We develop brands through creative thinking, visual storytelling and digital media. From ideas to execution, VYTA helps businesses communicate with clarity, character and impact.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-primary" style="background:var(--orange)" href="#services">Explore Our Services</a><a class="btn btn-outline" href="#contact">Start a Project</a></div>
+    </div>
+   <div class="hero-art">
+  <div class="net" id="net">
+    <svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+
+    <!-- --x / --y = center position (%), --d = diameter (% of width), --i = pop-in order -->
+    <div class="node lg" style="--x:50;--y:30;--d:34;--i:0">
+      <video src="videos/video1.mp4" poster="images/poster1.jpg" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="node" style="--x:16;--y:14;--d:15;--i:1">
+      <video src="videos/video2.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="node" style="--x:84;--y:14;--d:18;--i:2">
+      <video src="videos/video3.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="node" style="--x:20;--y:50;--d:22;--i:3">
+      <video src="videos/video4.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="node lg" style="--x:78;--y:46;--d:24;--i:4">
+      <video src="videos/video5.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="node" style="--x:50;--y:66;--d:16;--i:5">
+      <video src="videos/video6.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="node" style="--x:30;--y:84;--d:20;--i:6">
+      <video src="videos/video7.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="node" style="--x:72;--y:82;--d:17;--i:7">
+      <video src="videos/video8.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+  </div>
+</div>
+
+  </section>
+<section id="about"><div class="wrap about-grid">
+ <div><span class="eyebrow">Who We Are</span><h2 style="margin-top:15px">Creative thinking. Meaningful communication. Stronger brands.</h2>
+  <p class="lead">VYTA Brand Developers is a creative media and brand-development partner for businesses looking to build their identity, tell their story and strengthen their digital presence.</p>
+  <p class="lead">We bring ideas to life through a combination of creative direction, video production, photography, design, editing and digital content — shaped around each brand's goals.</p>
+  <ul class="tick-list"><li>Creative solutions tailored to each brand</li><li>Production and post-production under one creative direction</li><li>Content designed for real platforms and audiences</li><li>A collaborative approach from concept to delivery</li></ul>
+ </div>
+ <div class="about-panel"><p class="quote">A brand is more than what it sells. It's how people remember it.</p><div class="accent"></div><p>We help businesses turn their products, services and stories into visual communication that feels intentional, consistent and distinctive.</p></div>
+</div></section>
+<section class="services" id="services"><div class="wrap">
+ <div class="section-head"><div><span class="eyebrow">What We Do</span><h2 style="margin-top:15px">Creative services built around your brand.</h2></div><p class="lead">A creative partner across production, content, design and digital communication.</p></div>
+ <div class="service-grid">
+  <article class="service service-feature"><span class="num">01 / PRODUCTION</span><h3>Product & Advertising Shoots</h3><p>Product visuals, advertising concepts, campaign shoots and promotional content built to present your products with purpose.</p><a class="arrow" href="#contact">Discuss a shoot ↗</a></article>
+  <article class="service"><span class="num">02 / FILM</span><h3>Corporate & Brand Films</h3><p>Brand stories, company profiles, corporate films, testimonials and films that communicate your business identity.</p><a class="arrow" href="#contact">Explore ↗</a></article>
+  <article class="service"><span class="num">03 / SOCIAL</span><h3>Reels & Shorts</h3><p>Platform-ready short-form content, creative concepts, promotional reels and social-first storytelling.</p><a class="arrow" href="#contact">Explore ↗</a></article>
+  <article class="service"><span class="num">04 / MOTION</span><h3>Motion Graphics & Animation</h3><p>Logo animation, motion design, animated explainers, graphic sequences and visual effects for digital content.</p><a class="arrow" href="#contact">Explore ↗</a></article>
+  <article class="service"><span class="num">05 / DESIGN</span><h3>UI & Graphic Design</h3><p>Brand visuals, promotional graphics, layouts, digital creatives and design assets for your communication.</p><a class="arrow" href="#contact">Explore ↗</a></article>
+  <article class="service"><span class="num">06 / POST</span><h3>Professional Video Editing</h3><p>Story-driven editing, colour grading, audio editing and finishing for commercials, social media and films.</p><a class="arrow" href="#contact">Explore ↗</a></article>
+  <article class="service"><span class="num">07 / PHOTO</span><h3>Photography Services</h3><p>Product, corporate, brand, event and promotional photography for business and digital use.</p><a class="arrow" href="#contact">Explore ↗</a></article>
+  <article class="service service-feature"><span class="num">08 / EVENTS</span><h3>Event & Live Coverage</h3><p>Event filming, photography, highlight films and coverage designed to preserve and share key moments.</p><a class="arrow" href="#contact">Discuss your event ↗</a></article>
+  <article class="service"><span class="num">09 / DIGITAL</span><h3>Digital Brand Content</h3><p>Creative content planning and visual communication that helps your brand stay consistent across digital platforms.</p><a class="arrow" href="#contact">Explore ↗</a></article>
+ </div>
+</div></section>
+<section class="capabilities" id="capabilities"><div class="wrap">
+ <span class="eyebrow">Our Creative Capabilities</span><h2 style="margin-top:15px">From the first idea to the final frame.</h2>
+ <div class="cap-grid"><div class="cap-list"><div class="cap-item">Creative Direction</div><div class="cap-item">Concept Development</div><div class="cap-item">Script & Storytelling</div><div class="cap-item">Cinematography</div><div class="cap-item">Video Production</div><div class="cap-item">Photography</div><div class="cap-item">Video Editing</div><div class="cap-item">Colour Grading</div><div class="cap-item">Motion Graphics</div><div class="cap-item">Audio & Finishing</div><div class="cap-item">Social Content</div><div class="cap-item">Visual Design</div></div>
+ <div class="cap-visual"><h3>One creative vision.<br>Multiple ways to bring it to life.</h3><p>Our capabilities connect planning, production and post-production to deliver visual content that supports your brand's communication.</p></div></div>
+</div></section>
+<section class="process"><div class="wrap"><span class="eyebrow">Our Process</span><h2 style="margin-top:15px">A clear process. A collaborative creative journey.</h2><p class="lead">We work with you at every stage to make sure the creative direction and final output align with your objectives.</p>
+ <div class="process-grid"><div class="process-card"><span class="step">STEP 01</span><h3>Discover</h3><p>Understand your brand, audience, requirements and the purpose behind the project.</p></div><div class="process-card"><span class="step">STEP 02</span><h3>Concept</h3><p>Develop the creative idea, approach, visual direction and production plan.</p></div><div class="process-card"><span class="step">STEP 03</span><h3>Create</h3><p>Bring the concept to life through production, design, editing and creative execution.</p></div><div class="process-card"><span class="step">STEP 04</span><h3>Deliver</h3><p>Review, refine and deliver the final content in the formats agreed for your project.</p></div></div>
+</div></section>
+<section class="work" id="work"><div class="wrap"><span class="eyebrow">Selected Work & Experience</span><h2 style="margin-top:15px">Ideas brought to life through creative execution.</h2><p class="lead" style="color:#d8d3de">Our work spans commercial content, brand communication, social media production and visual storytelling.</p>
+ <div class="work-grid"><article class="work-card featured"><span class="tag">Commercial & Brand Content</span><h3>Kannalagan Company</h3><p>Creative content, promotional video production, product and vehicle-related visuals, social media content and brand communication.</p><a href="#contact" style="font-weight:800">Discuss a similar project ↗</a></article><article class="work-card"><span class="tag">Creative Production</span><h3>Content, campaigns & visual storytelling</h3><p>From concept-driven short videos to business content, production and post-production, we build creative work around the needs of each project.</p><a href="#contact" style="font-weight:800">Work with VYTA ↗</a></article></div>
+ <p class="work-note">This section can be expanded with verified project images, videos, client names and case studies as they are selected for publication.</p>
+</div></section>
+<section class="industries"><div class="wrap"><span class="eyebrow">Who We Work With</span><h2 style="margin-top:15px">Creative solutions across industries.</h2><p class="lead">We work with businesses and teams that need thoughtful visual communication and content.</p><div class="industry-list"><span class="industry">Automotive</span><span class="industry">Manufacturing</span><span class="industry">Real Estate</span><span class="industry">Retail</span><span class="industry">Education</span><span class="industry">Healthcare</span><span class="industry">Hospitality</span><span class="industry">Lifestyle</span><span class="industry">Events</span><span class="industry">Startups</span><span class="industry">Local Businesses</span></div></div></section>
+<section class="faq" id="faq"><div class="wrap"><span class="eyebrow">Frequently Asked Questions</span><h2 style="margin-top:15px">Let's clear things up.</h2><div class="faq-list">
+ <details><summary>What does VYTA Brand Developers do?</summary><p>VYTA provides creative media and brand-development services including video production, advertising shoots, brand films, reels, editing, motion graphics, photography, design and digital content.</p></details>
+ <details><summary>Can VYTA handle both shooting and editing?</summary><p>Yes. Projects can be planned across creative development, shooting and post-production based on the scope and requirements.</p></details>
+ <details><summary>Do you work with small businesses?</summary><p>Yes. Projects can be tailored to businesses of different sizes, depending on the requirements, creative scope and budget.</p></details>
+ <details><summary>Can you create social media content regularly?</summary><p>We can discuss recurring content requirements, production schedules and deliverables to create a content workflow suited to your brand.</p></details>
+ <details><summary>How do we start a project?</summary><p>Contact us with your business details, project objective and what you need. We'll discuss the scope, creative approach, timeline and estimate.</p></details>
+ <details><summary>How is project pricing determined?</summary><p>Pricing depends on the scope, creative requirements, production days, equipment, crew, deliverables, editing complexity and timeline. We provide estimates based on each project.</p></details>
+</div></div></section>
+<div class="wrap" id="contact"><div class="cta"><span class="eyebrow" style="color:#ffb184">Let's Create</span><h2>Have a brand, idea or project in mind?</h2><p>Let's talk about what you're building and how VYTA can help bring it to life.</p><div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" style="background:var(--orange)" href="mailto:vytabranddevelopers@gmail.com?subject=Project%20Enquiry%20-%20VYTA">Email VYTA</a><a class="btn btn-outline" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></div></div></div>
+</main>
+<footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">VYTA<span>.</span></div><p class="footer-about">Brand Developers. Digital Media Partner. Creative production, visual storytelling and digital content to help businesses communicate their brand.</p></div><div><h4>Explore</h4><ul><li><a href="#about">About VYTA</a></li><li><a href="#services">Services</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#work">Work</a></li></ul></div><div><h4>Services</h4><ul><li><a href="#services">Video Production</a></li><li><a href="#services">Brand Films</a></li><li><a href="#services">Social Content</a></li><li><a href="#services">Photography</a></li><li><a href="#services">Motion Graphics</a></li></ul></div><div><h4>Contact</h4><ul><li><a href="mailto:vytabranddevelopers@gmail.com">vytabranddevelopers@gmail.com</a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#contact">Project Enquiries</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 VYTA Brand Developers. All rights reserved.</span><span>Digital Media Partner.</span></div></div></footer>
+<a class="whatsapp" href="#" onclick="alert('Replace this link with VYTA’s WhatsApp number in international format.');return false;">WhatsApp</a>
+<script>
+document.querySelectorAll('nav.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
+
+<script>
+(function () {
+
+  /* =====================================================
+     1. HERO: DOUBLE WAVE ON CLICK (all devices)
+     ===================================================== */
+  function initWave(hero) {
+    hero.addEventListener('click', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      ['first', 'second'].forEach((cls) => {
+        const wave = document.createElement('span');
+        wave.className = 'wave' + (cls === 'second' ? ' second' : '');
+        wave.style.left = x + 'px';
+        wave.style.top  = y + 'px';
+        hero.appendChild(wave);
+        wave.addEventListener('animationend', () => wave.remove());
+      });
+    });
+  }
+
+  /* =====================================================
+     2. HERO: WING CURSOR (hover devices only)
+     ===================================================== */
+  function initWings(hero, wings) {
+    if (!wings || window.matchMedia('(hover: none)').matches) return;
+
+    let x = -200, y = -200, tx = -200, ty = -200, raf;
+
+    function loop() {
+      x += (tx - x) * 0.22;
+      y += (ty - y) * 0.22;
+      wings.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      raf = requestAnimationFrame(loop);
+    }
+
+    hero.addEventListener('mouseenter', (e) => {
+      tx = x = e.clientX;
+      ty = y = e.clientY;
+      wings.classList.add('show');
+      cancelAnimationFrame(raf);
+      loop();
+    });
+
+    hero.addEventListener('mousemove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    });
+
+    hero.addEventListener('mouseleave', () => {
+      wings.classList.remove('show');
+      cancelAnimationFrame(raf);
+    });
+  }
+
+  /* =====================================================
+     3. TOP LINKS DROPDOWN (tap to open on touch, Esc to close)
+     ===================================================== */
+  function initDropdowns() {
+    const items = document.querySelectorAll('.top-links .has-menu');
+    if (!items.length) return;
+    const touch = window.matchMedia('(hover: none)');
+
+    const closeAll = () => items.forEach((i) => {
+      i.classList.remove('open');
+      i.querySelector('.trigger').setAttribute('aria-expanded', 'false');
+    });
+
+    items.forEach((item) => {
+      const trigger = item.querySelector('.trigger');
+
+      trigger.addEventListener('click', (e) => {
+        if (!touch.matches) return;          /* desktop: link behaves normally */
+        e.preventDefault();
+        const wasOpen = item.classList.contains('open');
+        closeAll();
+        if (!wasOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.has-menu')) closeAll();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAll();
+        if (document.activeElement) document.activeElement.blur();
+      }
+    });
+  }
+
+  /* =====================================================
+     4. VIDEO NETWORK (connecting lines + play when visible)
+     ===================================================== */
+  function initNetwork() {
+    const net = document.getElementById('net');
+    if (!net) return;
+
+    const svg   = net.querySelector('svg');
+    const nodes = [...net.querySelectorAll('.node')];
+    const NS    = 'http://www.w3.org/2000/svg';
+
+    /* which circles connect (by their order in the HTML, starting at 0) */
+    const links = [[1,0],[1,3],[0,2],[0,4],[0,5],[2,4],[3,5],[3,6],[5,7],[4,7]];
+
+    const get = (n, v) => parseFloat(n.style.getPropertyValue(v));
+    const GAP = 1.2;                         /* space between line end and circle edge */
+
+    links.forEach(([a, b]) => {
+      const A = nodes[a], B = nodes[b];
+      if (!A || !B) return;
+
+      const ax = get(A, '--x'), ay = get(A, '--y'), ar = get(A, '--d') / 2;
+      const bx = get(B, '--x'), by = get(B, '--y'), br = get(B, '--d') / 2;
+      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len;
+
+      const x1 = ax + ux * (ar + GAP), y1 = ay + uy * (ar + GAP);
+      const x2 = bx - ux * (br + GAP), y2 = by - uy * (br + GAP);
+
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+      svg.appendChild(line);
+
+      /* small accent dots at both ends */
+      [[x1, y1], [x2, y2]].forEach(([cx, cy]) => {
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('class', 'dot');
+        dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('r', .6);
+        svg.appendChild(dot);
+      });
+    });
+
+    /* play videos only while visible (saves CPU/battery) */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target.querySelector('video');
+        if (!v) return;
+        e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+      });
+    }, { threshold: .25 });
+    nodes.forEach((n) => io.observe(n));
+  }
+
+  /* =====================================================
+     START EVERYTHING
+     ===================================================== */
+  const hero  = document.querySelector('.hero');
+  const wings = document.getElementById('wingCursor');
+
+  if (hero) {
+    initWave(hero);
+    initWings(hero, wings);
+  }
+  initDropdowns();
+  initNetwork();
+
+})();
+</script>
